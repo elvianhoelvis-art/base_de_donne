@@ -145,3 +145,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action'])) {
     }
 }
 ?>
+
+if($action == 'payer_salaire'){
+    $nom = $_POST['nom_agent'];
+    $montant = $_POST['montant_p'];
+    $motif = "PAIEMENT SALAIRE : " . $nom;
+    
+    $ins = $pdo->prepare("INSERT INTO depenses (motif, montant, categorie, agent, date_depense) VALUES (?, ?, 'SALAIRE', ?, NOW())");
+    $ins->execute([$motif, $montant, $_SESSION['agent']]);
+    header("Location: index.php?pane=agents");
+}
+if($action == 'delete_agent'){
+    $id = $_GET['id'];
+    $del = $pdo->prepare("DELETE FROM agents WHERE id = ?");
+    $del->execute([$id]);
+    header("Location: index.php?pane=agents");
+}
